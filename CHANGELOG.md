@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- License unified to Apache-2.0 (CR-AO-ORG-002).
+
+
 ### Added (Phase 2 reshape)
 
 - Canonical communication pack moved here from `agent-profile-management/docs/communication/`
