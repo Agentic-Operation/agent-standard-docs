@@ -89,4 +89,4 @@ The repositories listed below provide reference implementations and local run in
 ## Contributing
 
 Each repository has its own `CONTRIBUTING.md` (branch convention `vibe/<slug>-…`, draft PRs, conformance-gated CI).
-This repository is licensed under the MIT License. Licences are repository-specific; consult each repository's `LICENSE` file before reuse.
+This repository is licensed under Apache-2.0 (CR-AO-ORG-002). Licences are repository-specific; consult each repository's `LICENSE` file before reuse.
