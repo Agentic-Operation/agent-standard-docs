@@ -5,6 +5,7 @@ Canonical home of the comms pack — the spec repos link here (see `index.md`).
 
 - Spec repos: agent-profile-management (Spec-443), agent-bootstrap-management (Spec-444), agent-discovery-card (Spec-445)
 - Service repos: Agent-Registry, model-authority, agent-rollout-controller, agent-orchestrator, tool-mcp-manager, agent-conformance
+- **[README_ODA_application.md](README_ODA_application.md)** — how-to for applying these specs and the runtime system in an ODA environment: conventional-names (original assets) → OpenDEA mapping guide + adoption steps (AO-ATP-004 follow-up, 2026-12-21)
 - License: Apache-2.0 (see the repository `LICENSE` file)
 
 ## Trust model alignment

@@ -24,6 +24,7 @@ link here instead of keeping their own copies.
 
 ## Pack contents
 
+- [README_ODA_application.md](README_ODA_application.md) — **how-to: applying this system in an ODA environment** — conventional-names (original assets) → OpenDEA mapping guide + step-by-step adoption (AO-ATP-004 follow-up)
 - [communication/00-triad-overview.md](communication/00-triad-overview.md) — the triad, join keys, validation stages
 - [communication/01..04](communication/) — audience one-pagers: define / onboard / source / administer
 - [communication/05-model-management-authority.md](communication/05-model-management-authority.md) — model → skill → agent → environment
