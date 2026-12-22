@@ -5,9 +5,10 @@
 ## What a card is
 
 A Spec-445 **Agent Card** (JSON, additive over A2A v1.0): identity + integrity, classification,
-capabilities (+ `coordination` + skillDiscovery extension), provider, skills with taxonomy joins,
-input/output modes + data contracts (SID / OpenAPI — conditional on `oda_relationship`),
-authentication + deontic constraints + `impactRadius`, companion refs (bidirectional), lifecycle.
+capabilities (+ `coordination` + skillDiscovery extension), provider, skills with catalog joins,
+input/output modes + data contracts (opendea-information-model / OpenAPI — conditional on
+`component_relationship`), authentication + deontic constraints + `impactRadius`, companion refs
+(bidirectional), lifecycle.
 
 ## Discovery & sourcing flow
 
@@ -15,11 +16,12 @@ authentication + deontic constraints + `impactRadius`, companion refs (bidirecti
    registry API (`api/openapi/`).
 2. **Verify integrity:** check `integrity_wrapper` signature against the transparency log (Sigstore/Rekor);
    confirm `content_identifier_cid`.
-3. **Check fitness:** `classification` (autonomy L1–L5, automation role, mobility, ODA relationship),
-   `skills[]` by `TMF-OASF`/`TMF-GB1033` ID + `source_taxonomy` + `bound_core_task`,
-   `defaultDataContracts` (TMF Open API refs, SID entities), `authentication.schemes` + scopes.
-4. **Check governance:** `deonticConstraints` embargoes/burdens (required non-empty at L3+),
-   `impactRadius`, `modelGovernance` (Spec-445 ext: bound models with risk class),
+3. **Check fitness:** `classification` (autonomy L1–L5 + `autonomy_assessment`, automation role,
+   mobility, component relationship), `skills[]` by OpenDEA entity id + `catalog_ref` +
+   `bound_core_task`, `defaultDataContracts` (integration interface refs, information-model entities),
+   `authentication.schemes` + scopes.
+4. **Check governance:** `deonticConstraints` embargoes/burdens (`dea:guardrail-*` refs, required
+   non-empty at L3+), `impactRadius`, `modelGovernance` (Spec-445 ext: bound models with risk class),
    `environment-instances` (Spec-445 ext: where it runs, health, per-env status).
 5. **Invoke:** A2A JSON-RPC 2.0 at `url` + invoke path; MCP for tool-style interactions.
 
@@ -28,11 +30,11 @@ authentication + deontic constraints + `impactRadius`, companion refs (bidirecti
 - Identity fields that don't match the profile/bootstrap (stale card — cross-check fails).
 - `skillDiscovery: true` without `discoveryEndpoint`.
 - Empty `deonticConstraints` at L3+; `impactRadius: high` with thin constraints.
-- Skills with no `source_taxonomy` or mangled IDs (prefix stripped / dash-separated).
+- Skills with no `catalog_ref` or ids that are not OpenDEA entity ids.
 - No `provider` (unauthenticatable in the trust model) or missing `autonomyCaseRef` at L3+.
 
 ## Next
 
 Register the card via the registry API; onboard the agent with
 [agent-bootstrap-management](https://github.com/Agentic-Operation/agent-bootstrap-management) using its
-Spec-444 bootstrap (`tmf444_bootstrap_ref`).
+Spec-444 bootstrap (`spec444_bootstrap_ref`).

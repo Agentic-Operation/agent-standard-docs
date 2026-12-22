@@ -20,7 +20,7 @@ link here instead of keeping their own copies.
 | Rollout controller | [agent-rollout-controller](https://github.com/Agentic-Operation/agent-rollout-controller) | Spec-444 §6.2 `environments[]`, §6.3 inventory, §8 hooks; bootstrap API |
 | Orchestrator (swarm/hierarchy) | [agent-orchestrator](https://github.com/Agentic-Operation/agent-orchestrator) | Spec-443 §6.4 topology, Spec-444 §4 protocol handlers, Spec-445 `coordination` |
 | Tool & MCP manager | [tool-mcp-manager](https://github.com/Agentic-Operation/tool-mcp-manager) | Spec-444 §3 `tool_bindings` / `mcp_servers` |
-| Conformance kit | [agent-conformance](https://github.com/Agentic-Operation/agent-conformance) | validators, cross-check (C1–C20), stage-3 runtime check, CI templates |
+| Conformance kit | [agent-conformance](https://github.com/Agentic-Operation/agent-conformance) | validators, cross-check (C1–C24), stage-3 runtime check, CI templates |
 
 ## Pack contents
 

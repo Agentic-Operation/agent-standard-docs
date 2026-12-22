@@ -13,7 +13,7 @@ The normative record schema lives in the Spec-444 annex
 - **Identity & integrity:** model `id`, `uuid`, `version`, `content_identifier_cid` (sha256), signature / transparency log.
 - **Provenance:** training data, pipeline, base model lineage.
 - **Evidence:** evaluation results against named benchmarks **with versions**.
-- **Policy:** license, risk class, allowed-use policy, deontic tokens (ODP-EL), approved environments.
+- **Policy:** license, risk class, allowed-use policy, guardrail refs (`dea:guardrail-*`), approved environments.
 
 ## Structured assignment chain
 

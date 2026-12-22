@@ -7,7 +7,7 @@
 | [M] | MANDATORY | Section/field absent or placeholder → **non-conformant** |
 | [R] | RECOMMENDED | Absent/deviating without written justification in the Deviation Register → conformant but flagged |
 | [O] | OPTIONAL | Present (conformant content) or absent; no justification needed |
-| [M-conditional] | MANDATORY (conditional) | Required when the named condition holds (e.g. `defaultDataContracts` when `oda_relationship ≠ Standalone`; `autonomyCaseRef` at L3+) |
+| [M-conditional] | MANDATORY (conditional) | Required when the named condition holds (e.g. `defaultDataContracts` when `component_relationship ≠ standalone`; `autonomyCaseRef` at L3+) |
 
 Two levels apply everywhere: the **section presence** class on the section header, and the
 **field-level** class in each section's Field Conformance table. Conformance = section present AND every

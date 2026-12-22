@@ -1,18 +1,20 @@
-# FAQ — common pitfalls (learned from the TM Forum triad reviews)
+# FAQ — common pitfalls (learned from triad reviews)
 
 1. **Identity mismatch across the triad.** `id` / `uuid` / `version` / `provider` must match
    byte-for-byte across Spec-443, Spec-444, Spec-445. The CI cross-check fails the build on any drift.
-2. **Mangled skill IDs.** `TMF-OASF 3015` ≠ `OASF 3015` ≠ `TMF-OASF-3015`. The prefix and the space
-   separator are part of the join key; scaffolders must not normalize them.
+2. **Mangled skill IDs.** OpenDEA entity ids (e.g. `dea:information-system-function-...`) must match
+   exactly across the triad; legacy taxonomy-prefixed ids are rejected by the validators, and
+   scaffolders must not normalize or re-separate them.
 3. **Empty deontic constraints at L3+.** `deonticConstraints: {embargoes: [], burdens: []}` is
-   non-conformant at autonomy L3 or above — declare at least one embargo and one burden (ODP-EL tokens).
+   non-conformant at autonomy L3 or above — declare at least one embargo and one burden
+   (`dea:guardrail-*` refs).
 4. **Impact radius vs autonomy.** `impactRadius: high` at `L1` is a structural inconsistency; a High
    impact agent with empty constraints is a review blocker.
 5. **`target_platform: "local"` committed to version control.** The base bootstrap is environment-agnostic;
    use Spec-444 per-environment `environments[]` override files instead.
 6. **One-way companion pointers.** Profile ↔ bootstrap ↔ card references must be bidirectional.
 7. **Vague integrations.** "Various internal APIs" or bare "REST" without protocol, failure mode, and
-   Open API reference is a recurring review flag.
+   integration interface ref (IFI/ISS id + `catalog_ref`) is a recurring review flag.
 8. **`skillDiscovery: true` without `discoveryEndpoint`.** The boolean and the endpoint are paired.
 9. **Learning module without learning metrics.** If Spec-443 §3.1 declares a Learning Module, §9.2 must
    carry learning metrics and the maintenance plan a drift-assessment cadence.
