@@ -12,31 +12,40 @@ organization **define, source, onboard, and administer** AI agents:
 **Fourth pillar — the Model Management Authority** (see [05-model-management-authority.md](05-model-management-authority.md))
 governs which models an agent may use. Assignment chain: **model → skill binding → agent → environment instance**.
 
-## Relationship to TM Forum
+## Semantic reference and authority precedence
 
-Spec-443 / Spec-444 / Spec-445 are successors of TM Forum **TMF443 / TMF444 / TMF445 v1.0.0** (alpha).
-Each `Spec-44X` = `TMF44X` + extensions; every extension is mapped to the TM Forum original in
-`spec/annexes/delta-vs-TMF44X.md`. Authority precedence is preserved from the originals:
-**IG1412** prevails for the L1–L5 autonomy framework and the 8-component agent model;
-**A2A** prevails for base Agent Card fields; each `Spec-44X` prevails for its own extensions.
+Since the AO-ATP-004 I-0 re-base (owner decision 2026-12-21), the triad references the **OpenDEA
+cardinal catalogs** ([technehub-labs](https://github.com/technehub-labs)) for all business and system
+semantics — every reference is an OpenDEA entity id carrying a `catalog_ref` block
+(`{catalog, pinned_version, entity_id, lifecycle_status, role}`). Authority precedence:
+**aocl** prevails for autonomy assessment (the `autonomy_assessment` block; the L1–L5 label is
+retained); the **OpenDEA catalogs** prevail for referenced business/system semantics; **A2A** prevails
+for base Agent Card fields; each `Spec-44X` prevails for its own extensions. Readers arriving from the
+conventional names of the original assets will find the conventional→OpenDEA mapping in
+[README_ODA_application.md](../README_ODA_application.md); per-repo provenance lives in each spec
+repo's `spec/annexes/MIGRATION-NOTE.md`.
 
 ## The join keys that hold the triad together
 
 - **Identity fields** identical across all three artifacts: `id`, `uuid`, `version`, `provider`,
   plus production-bound `content_identifier_cid` (`sha256:...`) and `integrity_wrapper`
   (keyless signing: `signature_type`, `issuer`, `transparency_log`, e.g. Sigstore/Rekor).
-- **Skill IDs** are string-equality join keys: `TMF-OASF <number>` / `TMF-GB1033 F-xxxx`.
-  The TMF prefix is part of the identifier — never stripped or re-separated. New skills: `EXTENSION-<proposed-id>`.
+- **Skill IDs** are OpenDEA entity ids (e.g. `dea:information-system-function-*`) with `catalog_ref`
+  blocks — string-equality join keys across the triad. New skills are proposed through the owning
+  catalog's CR process.
 - **Companion pointers are bidirectional** (profile ↔ bootstrap ↔ card). A one-way pointer is non-conformant.
-- The **cross-check validators** in each repo's `conformance-kit/` enforce these joins in CI.
+- The **cross-check validators** in each repo's `conformance-kit/` enforce these joins in CI
+  (C1–C20 triad joins; C21–C24 catalog-reference resolution via the I-1 gate).
 
 ## Classification snapshot (carried on all three artifacts)
 
-`autonomy_level` L1–L5 (L1 Operator, L2 Collaborator, L3 Consultant, L4 Approver, L5 Observer — IG1412);
+`autonomy_level` L1–L5 (L1 Operator, L2 Collaborator, L3 Consultant, L4 Approver, L5 Observer) with an
+`autonomy_assessment` block assessed with **aocl** (vectors + HITL/HOTL/HOOTL interaction model);
 `agency_class` Agentic AI / Non-Agentic AI (Non-Agentic cannot exceed L2); `intelligence_class`
 (Simple Reflex … Utility-Based Learning); `automation_role` Worker / Planner / Orchestrator Agent;
-`mobility` Static / Single-Environment / Cross-Environment; `oda_relationship` Standalone /
-Agentified ODA Component / ODA-Adjacent (drives the conditional data contracts on the card).
+`mobility` Static / Single-Environment / Cross-Environment; `component_relationship` standalone /
+component-hosted / component-adjacent + `executing_component_refs` (drives the conditional data
+contracts on the card).
 
 ## Three-stage validation (every production-bound artifact)
 
@@ -47,15 +56,17 @@ Agentified ODA Component / ODA-Adjacent (drives the conditional data contracts o
 ## Lifecycle verbs → repositories
 
 - **Define → Spec-443 (profile):** classification, scope & assumptions, operational architecture
-  (8 IG1412 components, 4-layer memory hierarchy, control flow, interface table), core tasks ↔ skills,
-  data ecosystem, coordination & multi-agent behavior, UX & discovery/invocation, security & governance
-  (ODP-EL deontic constraints, NIST AI RMF risk mapping, impact radius), performance metrics, deployment.
+  (agent-foundry patterns + ISF decomposition, 4-layer memory hierarchy, control flow, interface table),
+  core tasks ↔ skills (OpenDEA entity ids + `catalog_ref`), data ecosystem (data products, information
+  models, IFI/ISS integration interface refs), coordination & multi-agent behavior, UX &
+  discovery/invocation, security & governance (guardrail-referenced deontic constraints
+  (`dea:guardrail-*`), NIST AI RMF risk mapping, impact radius), performance metrics, deployment.
 - **Source → Spec-445 (card) + registry:** discovery at `/.well-known/woa.json`, skill search by
-  taxonomy ID, Sigstore integrity verification, sourcing checklist.
+  OpenDEA entity id / owning catalog, Sigstore integrity verification, sourcing checklist.
 - **Onboard → Spec-444 (bootstrap):** runtime targeting, skill bindings to code/models, tool & MCP
-  bindings, protocol handlers, security/secrets injection, deployment & observability, validation,
-  lifecycle hooks. Spec-444 extensions add per-environment `environments[]` overrides, `model_bindings`,
-  and the per-environment deployment/inventory record.
+  bindings (keys are IFI/ISS interface refs), protocol handlers, security/secrets injection, deployment
+  & observability, validation, lifecycle hooks. Spec-444 extensions add per-environment `environments[]`
+  overrides, `model_bindings`, and the per-environment deployment/inventory record.
 - **Administer → all three:** status lifecycle (draft / in_review / approved / deprecated), maintenance
   plan, model-drift cadence, autonomy-certificate renewal (required at L3+), re-validation on any change,
   per-environment rollout state.

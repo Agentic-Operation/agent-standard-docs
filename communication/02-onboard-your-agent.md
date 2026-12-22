@@ -35,7 +35,8 @@ turns into a runnable agent (repo + tests + Dockerfile + CI), then signs and dep
 - Base YAML is environment-agnostic: no `target_platform: "local"` in version control; use
   `environments[]` overrides.
 - Every `skill_id` in the bootstrap must exist in the profile §4.2 (and vice versa, or a deviation is
-  registered). The TMF prefix is part of the ID.
+  registered). Skill ids are OpenDEA entity ids with `catalog_ref` blocks; the id shape is enforced by
+  `opendea_refs.py` and resolution by the I-1 gate.
 
 ## Next
 

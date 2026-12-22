@@ -11,22 +11,24 @@ join to it on identity and skill keys.
 ## The sections (all [M] unless noted)
 
 1. Business context & applications — impact areas (lifecycle + operational), stakeholders, drivers.
-2. Scope & assumptions — in-scope responsibilities (with eTOM mapping), explicit exclusions with the
-   alternative owner, testable assumptions ("Assumed X. If violated: Y").
-3. Operational architecture — 8 IG1412 components (Persona, Perception, Knowledge Base, Reasoning,
-   Learning, Planning, Action, Communication), sub-function coverage, 4-layer memory, control flow
-   (engine + DAG/state machine/HTN + trigger), interface table.
-4. Core business capabilities — 3–10 core tasks, each bound to ≥1 skill (`TMF-OASF`/`TMF-GB1033` ID +
-   source taxonomy).
-5. Data ecosystem — critical inputs (source of record, refresh cadence, quality SLA, SID ref),
-   integration touchpoints (protocol + failure mode + Open API ref), infrastructure thresholds.
+2. Scope & assumptions — in-scope responsibilities (with business-process refs, `processes:*` ids +
+   `catalog_ref`), explicit exclusions with the alternative owner, testable assumptions
+   ("Assumed X. If violated: Y").
+3. Operational architecture — the component model via agent-foundry patterns + ISF `parent_function`
+   decomposition, sub-function coverage, 4-layer memory, control flow
+   (engine + DAG/state machine/HTN + trigger), interface table (IFI/ISS refs).
+4. Core business capabilities — 3–10 core tasks (`processes:*` refs), each bound to ≥1 skill
+   (OpenDEA entity id + `catalog_ref` block).
+5. Data ecosystem — critical inputs (data product source of record, refresh cadence, quality SLA,
+   information-model ref), integration touchpoints (protocol + failure mode + `integration_interface_ref`),
+   infrastructure thresholds.
 6. Coordination & multi-agent behavior — posture (Solo/Participates/Orchestrates) + protocol,
    coordination variables (publisher+consumer), conditional sensitivity signals. Spec-443 extension:
    machine-readable topology block for swarms/hierarchies.
 7. UX & interaction model — surfaces per actor; discovery & invocation (well-known path, base_url,
    invoke_path, handshake protocol).
-8. Security, trust & governance — ODP-EL embargoes/burdens (≥1 each at L3+), NIST AI RMF risk mapping,
-   auth scheme, impact radius (constrains autonomy level).
+8. Security, trust & governance — guardrail-referenced embargoes/burdens (`dea:guardrail-*`, ≥1 each
+   at L3+), NIST AI RMF risk mapping, auth scheme, impact radius (constrains autonomy level).
 9. ([R]) Performance metrics — operational / learning / business impact, each baseline → target; the
    executive summary's exactly-three outcomes map 1:1 here.
 10. ([R]) Deployment — prerequisites (testable pre-deploy), known limitations, deviation register,
